@@ -1,0 +1,11 @@
+[Unit]
+Description=Refresh FIPS service adverts every 20 minutes
+
+[Timer]
+# Adverts expire after one hour.
+OnActiveSec=2min
+OnUnitActiveSec=20min
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

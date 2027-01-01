@@ -1,0 +1,20 @@
+[Unit]
+Description=Publish FIPS service adverts
+Wants=network-online.target
+After=network-online.target fips.service
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+# Set ADVERT_RELAYS in this file.
+EnvironmentFile=/etc/fips-services/config
+
+# Let systemd read the files so the publisher can run without root access.
+LoadCredential=fips.key:/etc/fips/fips.key
+LoadCredential=services.yaml:/etc/fips-services/services.yaml
+Environment=FIPS_KEY=%d/fips.key
+Environment=SERVICES_FILE=%d/services.yaml
+
+ExecStart=/usr/local/bin/fips-services
+TimeoutStartSec=5min
+LimitCORE=0

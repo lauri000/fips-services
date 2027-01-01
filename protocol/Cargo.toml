@@ -1,0 +1,9 @@
+[package]
+name = "fips-services-protocol"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+nostr.workspace = true
+serde.workspace = true

@@ -1,0 +1,12 @@
+services:
+  - name: Chat
+    service_type: https
+    transport: tcp
+    port: 443
+    scheme: https
+    path: /chat/
+
+  - name: SSH
+    service_type: ssh
+    transport: tcp
+    port: 22

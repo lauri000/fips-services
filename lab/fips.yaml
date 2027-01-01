@@ -1,0 +1,22 @@
+node:
+  identity:
+    persistent: true
+  control:
+    socket_path: "./control.sock"
+  netmon:
+    enabled: false
+  rendezvous:
+    nostr:
+      enabled: false
+    lan:
+      enabled: false
+
+tun:
+  enabled: false
+dns:
+  enabled: false
+transports:
+  udp:
+    bind_addr: "127.0.0.1:0"
+    accept_connections: false
+peers: []
